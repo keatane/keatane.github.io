@@ -1,6 +1,7 @@
 import React from 'react';
 import { Github, Linkedin, Shield, Trophy, Paperclip, ExternalLink, Gamepad2, Terminal, Briefcase, Languages } from 'lucide-react';
 import ScrollToTop from './ScrollToTop';
+import MediumIcon from './MediumIcon';
 import kevinAvatar from './assets/kevin.webp';
 
 const Portfolio = () => {
@@ -104,7 +105,7 @@ const Portfolio = () => {
             <SkillGroup icon={<Shield />} title="Security" skills={['Microsoft XDR', 'Microsoft Sentinel', 'QRadar', 'SOC Ops L2', 'Incident Response']} />
             <SkillGroup icon={<Terminal />} title="Development" skills={['React / NextJS', 'Python / C++', 'Docker', 'KQL']} />
             <SkillGroup icon={<Gamepad2 />} title="Creative" skills={['Blender 3D', 'Unity Engine', 'Godot Engine']} />
-            <SkillGroup icon={<Languages />} title="Languages" skills={['Italian (Native)', 'English (B2)']} />
+            <SkillGroup icon={<Languages />} title="Languages" skills={['Italian (Native)', 'English (B2)', 'French (A1)']} />
           </div>
         </div>
       </section>
@@ -130,7 +131,6 @@ const Portfolio = () => {
               title="Lathar Game"
               platform="Play Store / Web"
               desc="Arcade videogame app (mobile and browser) developed on the plot of Lathar (book by Lorenzo Foschi)."
-              link="https://play.google.com/store/apps/details?id=com.Uot_Company.LatharGame"
             />
           </div>
         </div>
@@ -164,7 +164,12 @@ const Portfolio = () => {
           <SocialIcon
             aria-label="Connect with Kevin on LinkedIn"
             icon={<Linkedin />}
-            link="https://it.linkedin.com/in/kevin-cattaneo-3b5a221bb"
+            link="https://www.linkedin.com/in/kevin-c-3b5a221bb"
+          />
+          <SocialIcon
+            aria-label="Read Kevin's Cyber Safe for Everyone series on Medium"
+            icon={<MediumIcon />}
+            link="https://medium.com/@kavano.aresia"
           />
         </div>
         <p className="text-xs font-mono text-slate-600 uppercase tracking-widest">© 2026 Kevin Cattaneo</p>
@@ -215,16 +220,28 @@ const SkillGroup = ({ icon, title, skills }) => (
   </div>
 );
 
-const ProjectCard = ({ title, platform, desc, link }) => (
-  <a href={link} target="_blank" rel="noreferrer" className="group p-8 bg-black/40 border border-white/10 rounded-2xl hover:border-cyan-500/50 transition-all hover:translate-y-[-4px]">
-    <div className="flex justify-between items-start mb-4">
-      <span className="text-xs font-mono text-cyan-500 uppercase tracking-widest">{platform}</span>
-      <ExternalLink size={18} className="text-slate-600 group-hover:text-cyan-500 transition-colors" />
-    </div>
-    <h3 className="text-2xl font-serif text-white mb-2">{title}</h3>
-    <p className="text-slate-400 leading-relaxed">{desc}</p>
-  </a>
-);
+const ProjectCard = ({ title, platform, desc, link }) => {
+  const content = (
+    <>
+      <div className="flex justify-between items-start mb-4">
+        <span className="text-xs font-mono text-cyan-500 uppercase tracking-widest">{platform}</span>
+        {link && <ExternalLink size={18} className="text-slate-600 group-hover:text-cyan-500 transition-colors" />}
+      </div>
+      <h3 className="text-2xl font-serif text-white mb-2">{title}</h3>
+      <p className="text-slate-400 leading-relaxed">{desc}</p>
+    </>
+  );
+
+  if (!link) {
+    return <div className="p-8 bg-black/40 border border-white/10 rounded-2xl">{content}</div>;
+  }
+
+  return (
+    <a href={link} target="_blank" rel="noreferrer" className="group p-8 bg-black/40 border border-white/10 rounded-2xl hover:border-cyan-500/50 transition-all hover:translate-y-[-4px]">
+      {content}
+    </a>
+  );
+};
 
 const SocialIcon = ({ icon, link, ...props }) => (
   <a href={link} {...props} className="text-slate-500 hover:text-white hover:scale-110 transition-all">
